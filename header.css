@@ -1,0 +1,218 @@
+
+.header{
+  height:55px;
+  display:flex;
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+
+  border-bottom:1px solid rgb(228,228,228);
+  background-color:white; 
+  z-index:100;
+  justify-content:space-between;
+  padding-left:24px;
+  padding-right:24px;
+}
+
+.left-section{
+  display:flex;
+  align-items:center;
+  width:150px;
+}
+
+.middle-section{
+  flex:1;
+  justify-content:space-between;
+  max-width:600px;
+  margin-left:70px;
+  margin-right:35px;
+  display:flex;
+  align-items:center;
+}
+
+.right-section{
+  width:200px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  gap:8px;
+}
+
+.search-bar{
+  flex:2;
+  height:36px;
+  width:0;
+  padding-left:12px;
+  font-size:16px;
+  padding-left:12px;
+  border-right:none;
+  outline:none;
+  border:1px solid rgb(192,192,192);
+  border-radius:18px 0 0 18px;
+
+  box-shadow: inset 1px 2px 3px rgba(0,0,0,0.05);
+
+}
+
+
+
+.youtube-logo{
+  height:20px;
+  margin-left:10px;
+  cursor:pointer;
+  justify-content:center;
+  align-items:center;
+}
+
+.icon-button{
+  height:40px;
+  width:40px;
+  border:none;
+  outline:none;
+  background:transparent;
+  border-radius:20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-bottom:8px;
+  padding-left:0;
+  padding-top:1px;
+
+}
+.material-icons{
+  margin-top:4px;
+  position:relative;
+}
+
+.icon-button:hover{
+  background:rgb(240,240,240);
+}
+
+.material-icons{
+  font-size:24px;
+}
+
+.notification-icon-container{
+  position:relative;
+}
+
+.notification-count{
+  position:absolute;
+  top:-1px;
+  right:-1px;
+  background-color:#cc0000;
+  color:white;
+  font-family:Roboto, Arial, sans-serif;
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:10px;
+  font-weight:500;
+
+
+
+}
+
+.avatar{
+  width:32px;
+  height:32px;
+  border-radius:16px;
+  background:black;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+}
+
+
+
+.search-button{
+  height:40px;
+  width:56px;
+  border:1px solid rgb(204,204,204);
+  border-radius:0 20px 20px 0;
+  background:rgb(248,248,248);
+  cursor:pointer;
+ box-shadow:inset 1px2px3px rgba(0,0,0,0.05);
+ 
+
+}
+
+.search-button:hover{
+  background-color:rgb(240,240,240);
+
+}
+
+.mic-button{
+  height:40px;
+  width:40px;
+  margin-left:10px;
+  border:none;
+  border-radius:40px;
+  background-color:rgb(245,245,245);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+.mic-button:hover{
+  background-color:rgb(230,230,230);
+}
+
+
+/* 1. Định dạng khung chứa (Sidebar) */
+.sidebar {
+  width: 72px; /* Độ rộng chuẩn của YT Mini Sidebar */
+  background-color: white;
+  position: fixed; /* Ghim nó đứng im bên trái màn hình */
+  left: 0;
+  top: 55px; /* Cách header phía trên ra một chút */
+  bottom: 0; /* Kéo dài xuống tận đáy */
+  padding-top: 5px;
+}
+
+/* 2. Định dạng từng Nút (Link) */
+.sidebar-link {
+  height: 74px; /* Chiều cao mỗi ô */
+  display: flex; /* Bật Flexbox để căn chỉnh */
+  flex-direction: column; /* Xếp icon ở trên, chữ ở dưới */
+  align-items: center; /* Căn giữa theo chiều ngang */
+  justify-content: center; /* Căn giữa theo chiều dọc */
+  
+  text-decoration: none; /* Xóa gạch chân mặc định của thẻ <a> */
+  color: rgb(15, 15, 15); /* Màu đen hơi xám của YT */
+  cursor: pointer; /* Biến chuột thành hình bàn tay */
+}
+
+/* 3. Hiệu ứng Hover (Rê chuột vào) - CỰC QUAN TRỌNG */
+.sidebar-link:hover {
+  background-color: rgb(242, 242, 242); /* Đổi màu nền sang xám nhạt */
+  border-radius: 10px; /* Bo góc nhẹ cho giống YouTube mới */
+}
+
+/* 4. Tinh chỉnh Icon và Chữ */
+.sidebar-link .material-icons {
+  font-size: 24px;
+  margin-bottom: 6px; /* Cách chữ bên dưới một chút */
+}
+
+.sidebar-link .link-text {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 12px; /* Chữ ở mini sidebar khá nhỏ */
+  font-weight: 400;
+}
+
+
+
+
+
