@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Youtube.com Clone</title>
+    <link rel="stylesheet" href="styles/general.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/video.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="styles/sidebar.css">
+  </head>
+  <body style="height:3000px;">
+    <div class="header">
+      <div class="left-section">
+        <button class="icon-button">
+          <span class="material-icons">menu</span>
+        </button>
+        <a href="https://youtube.com" target="_blank">
+          <img class="youtube-logo" src="icons/yt-logo.svg" alt="YouTube">
+        </a>
+      </div>
+
+      <div class="middle-section">
+        <input class="search-bar" type="text" placeholder="Search">
+        <button class="search-button" type="button">
+          <span class="material-icons">search</span>
+        </button>
+        <button class="mic-button" type="button">
+          <span class="material-icons">mic</span>
+        </button>
+      </div>
+
+      <div class="right-section">
+        <button class="icon-button" type="button">
+          <span class="material-icons">video_call</span>
+        </button>
+
+        <div class="notification-icon-container">
+          <button class="icon-button" type="button">
+            <span class="material-icons">notifications</span>
+          </button>
+          <div class="notification-count">3</div>
+        </div>
+
+        <div class="avatar">
+          <a href="https://www.youtube.com/@namvu9611" target="_blank">
+            <img class="avatar" src="icons/channels4_profile.jpg" alt="Avatar">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar">
+      <a href="https://www.youtube.com/" class="sidebar-link" target="_blank">
+        <span class="material-icons">home</span>
+        <span class="link-text">Home</span>
+      </a>
+
+      <a href="https://www.youtube.com/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ" class="sidebar-link" target="_blank">
+        <span class="material-icons">explore</span>
+        <span class="link-text">Explore</span>
+      </a>
+
+      <a href="https://www.youtube.com/feed/channels" class="sidebar-link" target="_blank">
+        <span class="material-icons">subscriptions</span>
+        <span class="link-text">Subscriptions</span>
+      </a>
+
+      <a href="https://www.youtube.com/feed/library" class="sidebar-link" target="_blank">
+        <span class="material-icons">video_library</span>
+        <span class="link-text">Library</span>
+      </a>
+
+      <a href="https://www.youtube.com/feed/history" class="sidebar-link" target="_blank">
+        <span class="material-icons">history</span>
+        <span class="link-text">History</span>
+      </a>
+    </nav>
+
+    <section style="margin: 90px 30px 20px 110px; border: 1px solid #ddd; border-radius: 8px; padding: 14px; background: #fff;">
+      <h3 style="margin: 0 0 12px;">Add Video (Backend)</h3>
+      <form id="add-video-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <input name="title" placeholder="Title" required style="padding: 8px;">
+        <input name="author" placeholder="Author" required style="padding: 8px;">
+        <input name="videoUrl" placeholder="YouTube URL" required style="padding: 8px; grid-column: 1 / -1;">
+        <input name="thumbnail" placeholder="Thumbnail URL" style="padding: 8px;">
+        <input name="channelImage" placeholder="Channel image URL" style="padding: 8px;">
+        <input name="duration" placeholder="Duration (ex: 12:30)" style="padding: 8px;">
+        <input name="stats" placeholder="Stats (ex: 1 N lượt xem · vừa xong)" style="padding: 8px;">
+        <button type="submit" style="padding: 10px; background: #cc0000; color: #fff; border: none; border-radius: 4px; grid-column: 1 / -1;">Add Video</button>
+      </form>
+      <p id="add-video-msg" style="margin: 8px 0 0; font-size: 14px;"></p>
+    </section>
+
+    <div class="video-grid"></div>
+
+    <script>
+      const API_BASE = "http://localhost:5050";
+      const videoGrid = document.querySelector(".video-grid");
+      const searchInput = document.querySelector(".search-bar");
+      const searchButton = document.querySelector(".search-button");
+      const addVideoForm = document.querySelector("#add-video-form");
+      const addVideoMsg = document.querySelector("#add-video-msg");
+
+      function renderVideos(list) {
+        if (!videoGrid) return;
+
+        if (!list.length) {
+          videoGrid.innerHTML = '<p style="padding: 16px; font-size: 18px;">Khong tim thay video phu hop.</p>';
+          return;
+        }
+
+        videoGrid.innerHTML = list
+          .map(
+            (video) => `
+              <div class="vid-preview" data-video-id="${video.id}">
+                <div class="thumbnail-row">
+                  <a href="${video.videoUrl}" target="_blank">
+                    <img class="thumbnail" src="${video.thumbnail}" alt="${video.title}">
+                  </a>
+                  <div class="video-duration">${video.duration}</div>
+                </div>
+
+                <div class="video-info-grid">
+                  <a href="${video.videoUrl}" target="_blank">
+                    <img class="profile-picture" src="${video.channelImage}" alt="${video.author}">
+                  </a>
+
+                  <div class="video-info">
+                    <p class="video-title">${video.title}</p>
+                    <a href="${video.videoUrl}" target="_blank">
+                      <p class="video-author">${video.author}&#10003;</p>
+                    </a>
+                    <p class="video-starts">${video.stats}</p>
+                    <div style="display:flex; gap:8px; margin-top:8px;">
+                      <button type="button" class="edit-video-btn" data-id="${video.id}" style="padding:6px 10px; border:1px solid #bbb; background:#fff; border-radius:4px; cursor:pointer;">Edit</button>
+                      <button type="button" class="delete-video-btn" data-id="${video.id}" style="padding:6px 10px; border:1px solid #b00; color:#b00; background:#fff; border-radius:4px; cursor:pointer;">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      async function loadVideos(query = "") {
+        try {
+          const params = new URLSearchParams();
+          if (query.trim()) params.set("q", query.trim());
+
+          const response = await fetch(`${API_BASE}/api/videos?${params.toString()}`);
+          if (!response.ok) throw new Error("Cannot load videos");
+
+          const data = await response.json();
+          renderVideos(data);
+        } catch (error) {
+          console.error(error);
+          if (videoGrid) {
+            videoGrid.innerHTML = '<p style="padding: 16px; font-size: 18px; color: red;">Khong ket noi duoc backend. Hay chay backend o cong 5050.</p>';
+          }
+        }
+      }
+
+      async function createVideo(formData) {
+        const payload = {
+          title: formData.get("title") || "",
+          author: formData.get("author") || "",
+          videoUrl: formData.get("videoUrl") || "",
+          thumbnail: formData.get("thumbnail") || "",
+          channelImage: formData.get("channelImage") || "",
+          duration: formData.get("duration") || "",
+          stats: formData.get("stats") || ""
+        };
+
+        const response = await fetch(`${API_BASE}/api/videos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || "Cannot create video");
+        }
+
+        return data;
+      }
+
+      async function updateVideo(videoId, payload) {
+        const response = await fetch(`${API_BASE}/api/videos/${videoId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || "Cannot update video");
+        }
+
+        return data;
+      }
+
+      async function deleteVideo(videoId) {
+        const response = await fetch(`${API_BASE}/api/videos/${videoId}`, {
+          method: "DELETE"
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || "Cannot delete video");
+        }
+
+        return data;
+      }
+
+      searchButton?.addEventListener("click", () => {
+        loadVideos(searchInput?.value || "");
+      });
+
+      searchInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          loadVideos(searchInput?.value || "");
+        }
+      });
+
+      addVideoForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        addVideoMsg.textContent = "Dang tao video...";
+        addVideoMsg.style.color = "#333";
+
+        try {
+          const formData = new FormData(addVideoForm);
+          await createVideo(formData);
+          addVideoForm.reset();
+          addVideoMsg.textContent = "Tao video thanh cong";
+          addVideoMsg.style.color = "green";
+          await loadVideos(searchInput?.value || "");
+        } catch (error) {
+          addVideoMsg.textContent = error.message;
+          addVideoMsg.style.color = "red";
+        }
+      });
+
+      videoGrid?.addEventListener("click", async (event) => {
+        const deleteBtn = event.target.closest(".delete-video-btn");
+        const editBtn = event.target.closest(".edit-video-btn");
+
+        if (deleteBtn) {
+          const videoId = deleteBtn.dataset.id;
+          const ok = window.confirm("Ban co chac muon xoa video nay?");
+          if (!ok) return;
+
+          try {
+            await deleteVideo(videoId);
+            await loadVideos(searchInput?.value || "");
+          } catch (error) {
+            alert(error.message);
+          }
+          return;
+        }
+
+        if (editBtn) {
+          const card = editBtn.closest(".vid-preview");
+          const videoId = editBtn.dataset.id;
+          if (!card || !videoId) return;
+
+          const currentTitle = card.querySelector(".video-title")?.textContent || "";
+          const currentAuthor = card.querySelector(".video-author")?.textContent.replace("✓", "").trim() || "";
+          const currentStats = card.querySelector(".video-starts")?.textContent || "";
+          const currentDuration = card.querySelector(".video-duration")?.textContent || "";
+          const link = card.querySelector(".thumbnail-row a")?.getAttribute("href") || "";
+          const thumbnail = card.querySelector(".thumbnail")?.getAttribute("src") || "";
+          const channelImage = card.querySelector(".profile-picture")?.getAttribute("src") || "";
+
+          const title = window.prompt("Title", currentTitle);
+          if (title === null) return;
+          const author = window.prompt("Author", currentAuthor);
+          if (author === null) return;
+          const videoUrl = window.prompt("Video URL", link);
+          if (videoUrl === null) return;
+          const duration = window.prompt("Duration", currentDuration);
+          if (duration === null) return;
+          const stats = window.prompt("Stats", currentStats);
+          if (stats === null) return;
+
+          try {
+            await updateVideo(videoId, {
+              title,
+              author,
+              videoUrl,
+              duration,
+              stats,
+              thumbnail,
+              channelImage
+            });
+            await loadVideos(searchInput?.value || "");
+          } catch (error) {
+            alert(error.message);
+          }
+        }
+      });
+
+      loadVideos();
+    </script>
+  </body>
+</html>
